@@ -4,6 +4,14 @@
 
 Lotin, kirill va yangi o'zbek alifbosida 10 barmoq usulini noldan o'rganing, keyin real matnlar bilan tezligingizni oshiring.
 
+## Nega aynan KA Klaviatura?
+
+**Yangi o'zbek alifbosiga o'tishda hamma uchun foydali.** Yangi alifboda ö, ğ, ş, ç kabi harflar paydo bo'ladi va ular klaviaturada yangi joylarda turadi. Maktab o'quvchisidan tortib ofis xodimigacha hamma bu harflarni yozishni qaytadan o'rganishiga to'g'ri keladi. KA Klaviatura shu o'tishni yengillashtiradi: yangi harflar alohida darslarda o'rgatiladi, kerakli klaviaturani o'rnatish bo'yicha [qo'llanma](https://umaxmudov.uz/blog/yangi-ozbek-alifbosida-kompyuterda-qanday-yozamiz-eng-oson-yechim) ham bor.
+
+**O'zbekcha matnlar asosida ishlaydi, shuning uchun samaraliroq.** Mashhur klaviatura trenajorlari ingliz yoki rus tilidagi matnlar bilan ishlaydi. Ularda o', g', sh, ch, q, x kabi o'zbek tiliga xos harf va birikmalar deyarli uchramaydi, barmoqlar esa boshqa tilning so'zlariga o'rganib qoladi. KA Klaviatura faqat o'zbekcha so'z, maqol va matnlardan foydalanadi. Siz har kuni ishda va o'qishda yozadigan so'zlaringizni mashq qilasiz, shuning uchun o'zbek tilida lotin, kirill va yangi alifboda yozishni boshqa dasturlarga nisbatan ancha samarali o'rganasiz.
+
+**Bitta dasturda uchta alifbo, bepul va internetsiz.** Lotin, kirill va yangi alifbo o'rtasida bir bosishda o'tasiz, reklama yo'q, natijalar faqat sizning kompyuteringizda saqlanadi.
+
 ## ⬇️ Yuklab olish
 
 1. **[Releases](https://github.com/wmteam95/ka-klaviatura/releases/latest)** sahifasidan `KA-Klaviatura-Setup-X.Y.Z.exe` faylini yuklab oling.
@@ -26,6 +34,7 @@ Lotin, kirill va yangi o'zbek alifbosida 10 barmoq usulini noldan o'rganing, key
 - Tutuq belgilarini (`' ` ʻ ʼ ‘ ’`) teng hisoblash yoki qoidaga qat'iy rioya qilish.
 - Zaxira nusxa olish / tiklash. Natijalar `%LocalAppData%\KAKlaviatura` papkasida saqlanadi va yangilanishda o'chmaydi.
 - Dastur ichidan yangilash (Sozlamalar → Yangilanishlar).
+- **Dastur haqida**, **Muallif** va **Boshqa loyihalar** sahifalari (kanal va botlar, saytlar, dasturlar).
 
 ## Klaviatura tillari
 

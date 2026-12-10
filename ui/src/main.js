@@ -91,9 +91,9 @@ async function refreshProjects() {
     const r = await fetch('https://raw.githubusercontent.com/wmteam95/ka-klaviatura/main/projects.json', { cache: 'no-store' });
     if (!r.ok) return;
     const j = await r.json();
-    if (Array.isArray(j.projects) && j.projects.length) {
-      projects = j.projects;
-      if (route === 'about') render();
+    if (j.groups && Array.isArray(j.groups.apps)) {
+      projects = j.groups;
+      if (route === 'projects') render();
     }
   } catch { /* oflayn */ }
 }
@@ -130,7 +130,7 @@ function render() {
       h('div', { class: 'brand-text' }, h('strong', null, raw('KA Klaviatura')), h('span', null, 'tez yozish mashqi'))),
     NAV.map(([id, ic, label]) => h('button', { class: 'nav-item' + (route === id ? ' active' : ''), onClick: () => go(id) }, icon(ic), h('span', null, label))),
     h('div', { class: 'nav-sep' }),
-    NAV2.map(([id, ic, label]) => h('button', { class: 'nav-item small' + (route === id || (route === 'about-all' && id === 'about') ? ' active' : ''), onClick: () => go(id) }, icon(ic, 16), h('span', null, label))),
+    NAV2.map(([id, ic, label]) => h('button', { class: 'nav-item small' + (route === id ? ' active' : ''), onClick: () => go(id) }, icon(ic, 16), h('span', null, label))),
     h('span', { class: 'spacer' }),
     h('button', { class: 'alpha-box', onClick: () => go('settings'), title: 'Alifboni almashtirish' },
       h('span', { class: 'label' }, 'Alifbo'),
@@ -138,7 +138,7 @@ function render() {
     h('span', { class: 'version' }, raw('v' + appVersion)));
   const main = h('main', { class: 'content', id: 'content' });
   root.append(nav, h('div', { class: 'main-col' }, h('div', { class: 'update-banner hidden', id: 'updateBanner' }), main));
-  const pages = { home: pageHome, lessons: pageLessons, texts: pageTexts, stats: pageStats, settings: pageSettings, about: pageAbout, author: pageAbout, projects: pageAbout };
+  const pages = { home: pageHome, lessons: pageLessons, texts: pageTexts, stats: pageStats, settings: pageSettings, about: pageAbout, author: pageAuthor, projects: pageProjects };
   (pages[route] || pageHome)(main);
   if (updateInfo?.hasUpdate) renderUpdateBanner();
   main.scrollTop = 0;
@@ -547,35 +547,88 @@ function confirmReset() {
     [h('button', { class: 'btn ghost', onClick: closeModal }, 'Bekor qilish'), ok]);
 }
 
-// ======================= Dastur haqida / Muallif / Loyihalar =======================
+// ======================= Dastur haqida =======================
 function pageAbout(m) {
-  const about = h('section', { class: 'card col gap14', id: 'sec-about' },
-    h('img', { src: 'logo.png', alt: '', class: 'about-logo' }),
-    h('h1', { class: 'h1s' }, 'Dastur haqida'),
-    h('p', null, raw('KA Klaviatura'), " — o'zbek tilida tez va to'g'ri yozishni o'rgatadigan bepul dastur. Lotin, kirill va yangi o'zbek alifbosida darslar hamda real matnlar bilan mashq qilish mumkin."),
-    h('div', { class: 'kv' },
-      kv('Versiya', raw('v' + appVersion)), kv('Narxi', 'Bepul'), kv('Matnlar', 'Ochiq litsenziyali'), kv('Loyiha', raw('Kompyuter Akademiyasi'))),
-    h('button', { class: 'btn ghost', onClick: () => open(REPO_URL) }, icon('external', 16), 'GitHub sahifasi'),
-    h('button', { class: 'btn ghost', onClick: () => open(REPO_URL + '/issues') }, 'Taklif yoki xato haqida yozish'));
-  const photo = h('div', { class: 'avatar' }, raw('VM'));
-  const img = h('img', { src: AUTHOR.photo, alt: '', class: 'avatar-img', onError: (e) => e.target.remove() });
-  photo.appendChild(img);
-  const author = h('section', { class: 'card col gap14', id: 'sec-author' },
-    photo,
-    h('h2', { class: 'h1s' }, 'Muallif'),
-    h('div', { class: 'col' }, h('strong', { class: 'big' }, AUTHOR.name), h('span', { class: 'muted small' }, AUTHOR.role)),
-    h('p', null, AUTHOR.bio),
-    h('div', { class: 'col gap8' }, AUTHOR.links.map((l) => h('button', { class: 'link-row', onClick: () => open(l.url) }, h('span', null, l.label), raw('→')))));
-  const proj = h('section', { class: 'card col gap10', id: 'sec-projects' },
-    h('h2', { class: 'h1s' }, 'Boshqa loyihalar'),
-    h('p', { class: 'muted small' }, "Ro'yxat internet bo'lganda avtomatik yangilanadi"),
-    projects.map((p) => h('button', { class: 'proj', onClick: () => p.url && open(p.url) },
-      h('span', { class: 'proj-logo', style: { background: p.color || '#3E5BD8' } }, raw(p.abbr || p.title.slice(0, 2))),
-      h('span', { class: 'col' }, h('strong', null, raw(p.title)), h('span', { class: 'muted small' }, p.desc)))));
-  put(m, h('div', { class: 'grid3 top' }, about, author, proj));
-  const target = { author: '#sec-author', projects: '#sec-projects' }[route];
-  if (target) requestAnimationFrame(() => $(target)?.scrollIntoView({ block: 'start' }));
+  const alpha = S().alphabet;
+  const lessons = allLessons(alpha);
+  put(m,
+    h('section', { class: 'card hero' },
+      h('img', { src: 'logo.png', alt: '', class: 'hero-logo' }),
+      h('div', { class: 'col gap10 grow' },
+        h('span', { class: 'eyebrow' }, 'Bepul · Windows · Internetsiz ishlaydi'),
+        h('h1', null, raw('KA Klaviatura')),
+        h('p', { class: 'lead' }, "O'zbek tilida tez va to'g'ri yozishni o'rgatadigan dastur. Lotin, kirill va yangi o'zbek alifbosida 10 barmoq usulini noldan o'rganing, keyin haqiqiy o'zbekcha matnlar bilan tezligingizni oshiring."),
+        h('div', { class: 'row gap10 wrap' },
+          h('button', { class: 'btn primary', onClick: () => startLesson(nextLesson()) }, 'Mashqni boshlash'),
+          h('button', { class: 'btn ghost', onClick: () => open(REPO_URL) }, icon('external', 16), 'GitHub sahifasi'),
+          h('button', { class: 'btn ghost', onClick: () => open(REPO_URL + '/issues') }, 'Taklif yoki xato haqida yozish')))),
+    h('section', { class: 'grid4' },
+      tile('Darslar', String(LESSON_COUNT), '5 bosqich'),
+      tile('Real matnlar', String(TEXTS.length), 'mavzular bo\'yicha'),
+      tile('Alifbolar', '3', 'lotin, kirill, yangi'),
+      tile('Mavzular', String(THEMES.length), "ko'z uchun qulay")),
+    h('h2', { class: 'h2 sec' }, 'Nega aynan KA Klaviatura?'),
+    h('div', { class: 'grid2' },
+      why('Yangi alifboga o\'tishda hamma uchun foydali',
+        "Yangi o'zbek alifbosida ö, ğ, ş, ç kabi harflar paydo bo'ladi va ular klaviaturada yangi joyda turadi. Maktab o'quvchisidan tortib ofis xodimigacha — hamma bu harflarni yozishni qaytadan o'rganishi kerak bo'ladi. KA Klaviatura shu o'tishni yengillashtiradi: yangi harflar alohida darslarda o'rgatiladi, kerakli klaviaturani o'rnatish bo'yicha qo'llanma ham bor."),
+      why("O'zbekcha matnlar — samaraliroq mashq",
+        "Mashhur klaviatura trenajorlari ingliz yoki rus tilidagi matnlar asosida ishlaydi. Bunday mashqda o', g', sh, ch, q, x kabi o'zbek tiliga xos harf va birikmalar deyarli uchramaydi, barmoqlar esa boshqa tilning so'zlariga o'rganadi. KA Klaviatura faqat o'zbekcha so'z, maqol va matnlardan foydalanadi, shuning uchun siz har kuni ishda va o'qishda yozadigan so'zlaringizni mashq qilasiz. Natijada o'zbek tilida yozish tezligi boshqa dasturlarga nisbatan ancha tez o'sadi."),
+      why('Bitta dasturda uchta alifbo',
+        "Lotin, kirill va yangi alifbo o'rtasida bir bosishda o'tasiz. Interfeys, darslar va matnlar tanlangan alifboga avtomatik o'giriladi, ekrandagi klaviatura ham shu alifboning tartibini ko'rsatadi."),
+      why('Bepul va internetsiz',
+        "Dastur to'liq bepul, reklamasiz va internetsiz ishlaydi. Natijalaringiz faqat shu kompyuterda saqlanadi va dastur yangilanganda o'chmaydi.")),
+    h('h2', { class: 'h2 sec' }, 'Dastur tarkibi'),
+    h('ol', { class: 'syllabus' },
+      STAGES.map((st) => h('li', null,
+        h('div', { class: 'col' }, h('strong', null, `${st.n}-` + tr('bosqich') + ': ', st.title),
+          h('span', { class: 'muted small' }, raw(lessons.slice(st.from - 1, st.to).map((l) => tr(l.title)).join(' · ')))),
+        h('span', { class: 'muted small nowrap' }, `${st.to - st.from + 1} ` + tr('dars')))),
+      h('li', null, h('div', { class: 'col' }, h('strong', null, 'Real matn'), h('span', { class: 'muted small' }, "Tarix, tabiat, kompyuter va hayot haqidagi matnlar, o'z matningizni qo'shish imkoni")), h('span', { class: 'muted small nowrap' }, `${TEXTS.length} ` + tr('matn'))),
+      h('li', null, h('div', { class: 'col' }, h('strong', null, 'Moslashuvchan mashq'), h('span', { class: 'muted small' }, "Ko'p xato qilinayotgan harflaringiz bo'yicha avtomatik tuziladigan mashq")), h('span', { class: 'muted small nowrap' }, 'cheksiz'))),
+    h('h2', { class: 'h2 sec' }, 'Kimlar uchun'),
+    h('div', { class: 'chips' }, ["Klaviaturani noldan o'rganayotganlar", "Yangi alifboga o'tayotganlar", "O'quvchi va talabalar", 'Ofis xodimlari', "O'qituvchilar", 'Jurnalistlar va kopirayterlar'].map((t) => h('span', { class: 'chip lg' }, t))),
+    h('section', { class: 'card kv' },
+      kv('Versiya', raw('v' + appVersion)), kv('Narxi', 'Bepul'), kv('Matnlar', raw('CC BY 4.0')), kv('Loyiha', raw('Kompyuter Akademiyasi')), kv('Muallif', 'Valijon Maxmudov')));
 }
+const why = (title, text) => h('div', { class: 'card col gap8 why' }, h('strong', { class: 'big' }, title), h('p', { class: 'muted' }, text));
+
+// ======================= Muallif =======================
+function pageAuthor(m) {
+  const photo = h('div', { class: 'avatar xl' }, raw('VM'));
+  photo.appendChild(h('img', { src: AUTHOR.photo, alt: '', class: 'avatar-img', onError: (e) => e.target.remove() }));
+  put(m,
+    h('section', { class: 'card hero' },
+      photo,
+      h('div', { class: 'col gap10 grow' },
+        h('span', { class: 'eyebrow' }, 'Dastur muallifi'),
+        h('h1', null, AUTHOR.name),
+        h('p', { class: 'lead' }, AUTHOR.role),
+        h('p', { class: 'muted' }, AUTHOR.goal),
+        h('div', { class: 'row gap8 wrap' }, AUTHOR.links.map((l) => h('button', { class: 'btn small ghost', onClick: () => open(l.url) }, raw(l.label), raw(' ↗')))))),
+    h('h2', { class: 'h2 sec' }, 'Men haqimda'),
+    h('section', { class: 'card col gap12 bio' }, AUTHOR.bio.map((p) => h('p', null, p))),
+    h('h2', { class: 'h2 sec' }, "Nimalarni o'rgataman"),
+    h('div', { class: 'chips' }, AUTHOR.skills.map((t) => h('span', { class: 'chip lg' }, t))));
+}
+
+// ======================= Boshqa loyihalar =======================
+function pageProjects(m) {
+  const col = (title, sub, list) => h('section', { class: 'col gap10' },
+    h('div', { class: 'col' }, h('h2', { class: 'h2' }, title), h('span', { class: 'muted small' }, sub)),
+    (list || []).map((p) => h('div', { class: 'card proj-card' },
+      h('div', { class: 'row gap12 top' },
+        h('span', { class: 'proj-logo', style: { background: p.color || '#3E5BD8' } }, raw(p.abbr || p.title.slice(0, 2))),
+        h('div', { class: 'col grow' }, h('strong', null, raw(p.title)), h('span', { class: 'muted small' }, p.desc))),
+      h('div', { class: 'row gap8 wrap' }, (p.links || []).map((l) => h('button', { class: 'btn small ghost', onClick: () => open(l.url) }, raw(tr(l.label)), raw(' ↗')))))));
+  put(m,
+    h('header', { class: 'page-head' }, h('h1', null, 'Boshqa loyihalar'),
+      h('p', { class: 'muted' }, "Muallifning ta'limiy kanallari, botlari, saytlari va dasturlari. Ro'yxat internet bo'lganda avtomatik yangilanadi.")),
+    h('div', { class: 'grid3 top' },
+      col('Kanal va botlar', 'Telegram va YouTube', projects.channels),
+      col('Saytlar', "Kurslar va xizmatlar", projects.sites),
+      col('Dasturlar', 'Bepul, GitHub orqali yuklab olinadi', projects.apps)));
+}
+
 function put(m, ...nodes) { for (const n of nodes.flat()) if (n) m.appendChild(n); }
 const kv = (k, v) => h('div', { class: 'kv-row' }, h('span', { class: 'muted' }, k), h('b', null, v));
 
