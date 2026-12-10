@@ -4,6 +4,16 @@
 
 Lotin, kirill va yangi o'zbek alifbosida 10 barmoq usulini noldan o'rganing, keyin real matnlar bilan tezligingizni oshiring.
 
+<p>
+  <img src="docs/screens/03-dars-mashqi.webp" width="720" alt="Dars mashqi">
+</p>
+<p>
+  <img src="docs/screens/01-bosh-sahifa.webp" width="355" alt="Bosh sahifa">
+  <img src="docs/screens/07-statistika.webp" width="355" alt="Statistika">
+  <img src="docs/screens/09-kirill-tun.webp" width="355" alt="Kirill alifbosi">
+  <img src="docs/screens/10-yangi-alifbo-qogoz.webp" width="355" alt="Yangi alifbo">
+</p>
+
 ## Nega aynan KA Klaviatura?
 
 **Yangi o'zbek alifbosiga o'tishda hamma uchun foydali.** Yangi alifboda ö, ğ, ş, ç kabi harflar paydo bo'ladi va ular klaviaturada yangi joylarda turadi. Maktab o'quvchisidan tortib ofis xodimigacha hamma bu harflarni yozishni qaytadan o'rganishiga to'g'ri keladi. KA Klaviatura shu o'tishni yengillashtiradi: yangi harflar alohida darslarda o'rgatiladi, kerakli klaviaturani o'rnatish bo'yicha [qo'llanma](https://umaxmudov.uz/blog/yangi-ozbek-alifbosida-kompyuterda-qanday-yozamiz-eng-oson-yechim) ham bor.

@@ -30,7 +30,7 @@ export function call(cmd, args = {}) {
 const KEY = 'ka-klaviatura-data';
 async function mock(cmd, args) {
   switch (cmd) {
-    case 'appInfo': return { version: '1.0.0', dataDir: '(brauzer)' };
+    case 'appInfo': return { version: '1.1.0', dataDir: '(brauzer)' };
     case 'loadData': try { return localStorage.getItem(KEY); } catch { return null; }
     case 'saveData': try { localStorage.setItem(KEY, args.json); } catch { /* */ } return true;
     case 'layouts': return [{ lang: '0409', device: '0409' }, { lang: '0419', device: '0419' }];
