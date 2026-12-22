@@ -1,8 +1,10 @@
-## KA Klaviatura 1.1.0
+## KA Klaviatura 1.1.1
 
-- **Dastur haqida**, **Muallif** va **Boshqa loyihalar** endi alohida sahifalarda
-- **Dastur haqida:** dastur imkoniyatlari, nega aynan KA Klaviatura (yangi alifboga o'tish, o'zbekcha matnlar asosidagi mashq), dastur tarkibi va kimlar uchun ekanligi
-- **Muallif:** muallif haqida batafsil ma'lumot va havolalar
-- **Boshqa loyihalar:** 3 ustun — Kanal va botlar, Saytlar, Dasturlar (DM SQL, Pro OS, KS Students, Gym — GitHub havolalari bilan)
+- **Boshqa loyihalar** ro'yxati endi [umaxmudov.uz/loyihalar](https://umaxmudov.uz/loyihalar) sahifasidan olinadi. Saytga yangi loyiha qo'shilsa, dasturda o'zi chiqadi
+- "Saytda ochish" tugmasi qo'shildi
+- O'chirilgan Gym ilovasi ro'yxatdan olib tashlandi, KA Ko'zni asra, Solar Installer va vProjects.uz qo'shildi
+- Internet bo'lmasa, oxirgi saqlangan ro'yxat ko'rinadi
 
-**O'rnatish:** `KA-Klaviatura-Setup-1.1.0.exe` ni yuklab oling va ishga tushiring (1.0.0 ustidan o'rnatiladi, natijalaringiz saqlanadi). Yoki dasturda: Sozlamalar → Yangilanishni tekshirish.
+**Installer hajmi:** 1.1.0 bilan deyarli bir xil
+
+Sozlamalar va ma'lumotlaringiz yangilanishda saqlanib qoladi. Yangilash: dastur ichidagi yangilanishni tekshirish tugmasi yoki quyidagi installer.

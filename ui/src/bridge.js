@@ -36,6 +36,7 @@ async function mock(cmd, args) {
     case 'layouts': return [{ lang: '0409', device: '0409' }, { lang: '0419', device: '0419' }];
     case 'checkUpdate': return { current: '1.0.0', latest: '1.0.0', hasUpdate: false };
     case 'installUpdate': throw new Error("Brauzerda yangilab bo'lmaydi");
+    case 'projects': return (await fetch('portfolio-namuna.json')).text();
     case 'openExternal': window.open(args.url, '_blank'); return true;
     case 'openLanguageSettings': return true;
     case 'exportData': {
